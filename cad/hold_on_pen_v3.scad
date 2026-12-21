@@ -1,10 +1,10 @@
-// HOLD-ON Assistive Pen — Parametric CAD Model v3.1 (Reconstructed)
+// HOLD-ON Assistive Pen — Parametric CAD Model v3 (Reconstructed)
 //
-// Notice: Original CAD files were lost. This is a clean v3.1 reconstructed
+// Notice: Original CAD files were lost. This is a clean v3 reconstructed
 // OpenSCAD model based on the original ergonomic assistive pen concept
 // designed to improve grip stability and writing control.
 //
-// Author: Anuvind P (reconstructed v3.1)
+// Author: Anuvind P (reconstructed v3)
 
 $fn = 72;
 
@@ -61,7 +61,7 @@ module lock_screw_hole() {
         cylinder(h = grip_diameter, d = set_screw_dia);
 }
 
-// --- Final Assembly (v3.1) ---
+// --- Final Assembly (v3) ---
 difference() {
     outer_profile();
     finger_scallops();
