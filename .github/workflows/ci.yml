@@ -1,0 +1,37 @@
+name: CI
+
+on:
+  push:
+    branches: [main]
+    tags: ["v*"]
+  pull_request:
+
+jobs:
+  cad:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Install OpenSCAD
+        run: sudo apt-get update && sudo apt-get install -y openscad
+      - name: Render all variants
+        run: python3 tools/build_variants.py --quality final --jobs 4 --out build
+      - uses: actions/upload-artifact@v4
+        with:
+          name: holdon-stl
+          path: build/
+      - name: Attach STLs to release
+        if: startsWith(github.ref, 'refs/tags/v')
+        uses: softprops/action-gh-release@v2
+        with:
+          files: build/*.stl
+
+  analysis:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+      - run: pip install -r requirements.txt ruff
+      - run: ruff check tools analysis --select E,F,W --ignore E501,E402
+      - run: python analysis/evaluate.py analysis/data/example_trials.csv --out /tmp/out

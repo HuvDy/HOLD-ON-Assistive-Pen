@@ -1,0 +1,24 @@
+# OS / editor
+.DS_Store
+Thumbs.db
+.vscode/*
+!.vscode/extensions.json
+.idea/
+*.swp
+
+# Python
+__pycache__/
+*.py[cod]
+.venv/
+venv/
+.pytest_cache/
+
+# Generated models
+build/
+*.stl
+!cad/stl/*.stl
+*.3mf
+*.gcode
+
+# Analysis output
+analysis/output/
