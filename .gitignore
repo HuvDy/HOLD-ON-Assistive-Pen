@@ -1,0 +1,8 @@
+﻿build/
+*.hex
+*.bin
+*.elf
+*.stl
+.DS_Store
+Thumbs.db
+
